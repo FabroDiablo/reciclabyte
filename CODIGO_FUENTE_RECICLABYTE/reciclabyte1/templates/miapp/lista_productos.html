@@ -1,0 +1,75 @@
+{% extends "miapp/base.html" %}
+{% load static %}
+
+{% block title %}Productos{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Productos disponibles</h2>
+
+<div class="row">
+    {% for producto in productos %}
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+
+                <!-- Imagen -->
+                {% if producto.imagen %}
+                    <img src="/media/{{ producto.imagen }}" class="card-img-top" style="height: 220px; object-fit: cover;">
+                {% else %}
+                    <img src="{% static 'img/no-imagen.jpg' %}" class="card-img-top" style="height: 220px; object-fit: cover;">
+                {% endif %}
+
+                <!-- Contenido -->
+                <div class="card-body">
+                    <h5 class="card-title">{{ producto.nombre }}</h5>
+
+                    <p class="card-text text-muted" style="min-height: 50px;">
+                        {{ producto.descripcion|truncatewords:12 }}
+                    </p>
+
+                    <p class="fw-bold text-success fs-5">
+                        ${{ producto.precio }}
+                    </p>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <a href="{% url 'detalle_producto' producto.pk %}" 
+                           class="btn btn-primary btn-sm">
+                           Ver más
+                        </a>
+
+                        <a href="{% url 'agregar_carrito' producto.pk %}" 
+                           class="btn btn-success btn-sm">
+                           Agregar al carrito
+                        </a>
+                    </div>
+
+                    <!-- SOLO ADMIN VE EDITAR/ELIMINAR -->
+                    {% if perms.miapp.change_producto %}
+                        <div class="d-flex justify-content-between">
+
+                            <!-- Botón Editar -->
+                            <a href="{% url 'editar_producto' producto.pk %}" 
+                               class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <!-- Botón Eliminar -->
+                            {% if perms.miapp.delete_producto %}
+                                <a href="{% url 'eliminar_producto' producto.pk %}" 
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('¿Seguro de eliminar este producto?');">
+                                    Eliminar
+                                </a>
+                            {% endif %}
+
+                        </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    {% empty %}
+        <p>No hay productos registrados.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'miapp/base.html' %}
+{% load static %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+
+<div class="login-box">
+
+    <h2 class="login-title">Iniciar sesión</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {# Campo hidden si venías de otra página protegida #}
+        {% if next %}
+            <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        {{ form.as_p }}
+
+        <button class="btn btn-login mt-3">Ingresar</button>
+    </form>
+
+    <div class="login-footer">
+        ¿No tienes cuenta?  
+        <a href="{% url 'register' %}" style="color:#64ffda; font-weight:bold;">Regístrate aquí</a>
+    </div>
+
+</div>
+
+{% endblock %}
+
+

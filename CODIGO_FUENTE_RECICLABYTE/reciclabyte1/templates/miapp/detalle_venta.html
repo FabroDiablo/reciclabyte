@@ -1,0 +1,39 @@
+{% extends "miapp/base.html" %}
+
+{% block title %}Detalle de Venta{% endblock %}
+
+{% block content %}
+<h2>🧾 FELICIDADES VENTA EXITOSA AHORA VEA SU Detalle de la Venta</h2>
+
+<p><strong>ID de la venta:</strong> {{ venta.id }}</p>
+<p><strong>Fecha:</strong> {{ venta.fecha }}</p>
+<p><strong>Total pagado:</strong> ${{ venta.total }}</p>
+
+<hr>
+
+<h4>Productos comprados:</h4>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in detalles %}
+        <tr>
+            <td>{{ d.producto.nombre }}</td>
+            <td>{{ d.cantidad }}</td>
+            <td>${{ d.precio_unitario }}</td>
+            <td>${{ d.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'lista_productos' %}" class="btn btn-primary">Seguir comprando</a>
+
+{% endblock %}

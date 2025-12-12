@@ -1,0 +1,105 @@
+{% extends "miapp/base.html" %}
+{% load static %}
+
+{% block title %}Mi Carrito{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">🛒 Mi carrito</h2>
+
+{% if carrito and carrito.items.all %}
+    <div class="table-responsive">
+        <table class="table table-striped align-middle shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Producto</th>
+                    <th>Imagen</th>
+                    <th>Precio</th>
+                    <th style="width: 150px;">Cantidad</th>
+                    <th>Subtotal</th>
+                    <th class="text-center">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for item in carrito.items.all %}
+                    <tr>
+
+                        <!-- Nombre -->
+                        <td>{{ item.producto.nombre }}</td>
+
+                        <!-- Imagen -->
+                        <td>
+                            {% if item.producto.imagen %}
+                                <img src="/media/{{ item.producto.imagen }}"
+                                     width="80" height="80"
+                                     class="rounded shadow-sm"
+                                     style="object-fit: cover;">
+                            {% else %}
+                                <img src="{% static 'img/no-imagen.jpg' %}"
+                                     width="80" height="80"
+                                     class="rounded shadow-sm"
+                                     style="object-fit: cover;">
+                            {% endif %}
+                        </td>
+
+                        <!-- Precio -->
+                        <td>${{ item.producto.precio }}</td>
+
+                        <!-- Cantidad botones + y - -->
+                        <td>
+                            <div class="d-flex align-items-center gap-2">
+
+                                <a href="{% url 'disminuir_cantidad' item.id %}"
+                                   class="btn btn-outline-secondary btn-sm">−</a>
+
+                                <span class="fw-bold">{{ item.cantidad }}</span>
+
+                                <a href="{% url 'aumentar_cantidad' item.id %}"
+                                   class="btn btn-outline-secondary btn-sm">+</a>
+
+                            </div>
+                        </td>
+
+                        <!-- Subtotal -->
+                        <td class="fw-bold">${{ item.subtotal }}</td>
+
+                        <!-- Eliminar -->
+                        <td class="text-center">
+                            <a href="{% url 'eliminar_item' item.id %}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Eliminar este producto del carrito?')">
+                                Eliminar
+                            </a>
+                        </td>
+
+                    </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="text-end mt-3">
+        <h4 class="fw-bold">
+            Total a pagar:
+            <span class="text-success">${{ carrito.total }}</span>
+        </h4>
+    </div>
+
+    <!-- BOTÓN FINALIZAR COMPRA -->
+    <div class="mt-4 d-flex justify-content-end">
+        <a href="{% url 'checkout' %}"
+           class="btn btn-success btn-lg shadow">
+            ✔ Finalizar compra
+        </a>
+    </div>
+
+{% else %}
+    <div class="alert alert-info">
+        Tu carrito está vacío.
+    </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "miapp/base.html" %}
+{% load static %}
+
+{% block title %}Editar producto{% endblock %}
+
+{% block content %}
+
+{% if form.errors %}
+    <div class="alert alert-danger">
+        <strong>Errores en el formulario:</strong>
+        {{ form.errors }}
+    </div>
+{% endif %}
+
+
+<h2 class="mb-4">Editar producto</h2>
+
+<div class="card shadow p-4">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Nombre -->
+        <div class="mb-3">
+            <label class="form-label">Nombre del producto</label>
+            {{ form.nombre }}
+        </div>
+
+        <!-- Descripción -->
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            {{ form.descripcion }}
+        </div>
+
+        <!-- Precio -->
+        <div class="mb-3">
+            <label class="form-label">Precio</label>
+            {{ form.precio }}
+        </div>
+
+        <!-- Stock -->
+        <div class="mb-3">
+            <label class="form-label">Stock</label>
+            {{ form.stock }}
+        </div>
+
+        <!-- Categoría -->
+        <div class="mb-3">
+            <label class="form-label">Categoría</label>
+            {{ form.categoria }}
+        </div>
+
+        <!-- Imagen actual -->
+        {% if producto.imagen %}
+            <div class="mb-3">
+                <label class="form-label">Imagen actual:</label><br>
+                <img src="/media/{{ producto.imagen }}" width="180" class="img-thumbnail mb-2">
+            </div>
+        {% endif %}
+
+        <!-- Subir nueva imagen -->
+        <div class="mb-3">
+            <label class="form-label">Cambiar imagen (opcional)</label>
+            {{ form.imagen }}
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-between mt-4">
+            <a href="{% url 'lista_productos' %}" class="btn btn-secondary">
+                Cancelar
+            </a>
+
+            <button type="submit" class="btn btn-primary">
+                Guardar cambios
+            </button>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

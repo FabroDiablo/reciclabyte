@@ -1,0 +1,102 @@
+{% extends "miapp/base.html" %}
+{% load static %}
+
+{% block title %}Inicio | Reciclabyte{% endblock title %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+<!-- ================= HERO PRINCIPAL ================== -->
+<section class="hero d-flex flex-column justify-content-center align-items-center text-center text-white"
+         style="min-height: 70vh; padding: 80px 20px; position: relative;"> 
+
+    <!-- Capa oscura para mejorar contraste -->
+    <div style="
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(2px);
+    "></div>
+
+    <div style="position: relative; z-index: 2;">
+
+        <h1 class="display-4 fw-bold mb-3" style="text-shadow: 3px 3px 10px black;">
+            Bienvenido a <span class="text-success">Reciclabyte</span>
+        </h1>
+
+        <p class="lead mb-4" style="
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 500;
+            text-shadow: 2px 2px 8px black;
+        ">
+            Transformamos tecnología usada en nuevas oportunidades, promoviendo una
+            cultura de reciclaje responsable y sustentable.
+        </p>
+
+        <!-- Botón principal -->
+        <a href="{% url 'lista_productos' %}" 
+           class="btn btn-success btn-lg px-5 py-2 shadow-lg">
+            Ver Productos ♻️
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= ACERCA DE NOSOTROS ================== -->
+<section class="container bg-white rounded shadow p-4 my-5" style="opacity: 0.92;">
+    <h2 class="fw-bold text-center mb-4">¿QUE OFRECEMOS?</h2>
+
+    <p style="font-size: 1.15rem; line-height: 1.7;">
+        En <strong>Reciclabyte</strong>, creemos que cada dispositivo electrónico merece una segunda
+        oportunidad. Nuestro objetivo es reducir la creciente cantidad de desechos electrónicos,
+        ofreciendo productos reacondicionados y funcionales a precios accesibles.
+    </p>
+
+    <p style="font-size: 1.15rem; line-height: 1.7;">
+        Restauramos, reciclamos y reutilizamos tecnología para crear un impacto positivo tanto en tu
+        bolsillo como en el planeta. Cada compra aporta al movimiento de consumo responsable y apoyo
+        al medio ambiente.
+    </p>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'lista_productos' %}" class="btn btn-outline-success btn-lg">
+            Explorar Productos Reacondicionados
+        </a>
+    </div>
+</section>
+
+<!-- ================= RAZONES ================== -->
+<section class="container text-center my-5 bg-light rounded p-4 shadow">
+    <h2 class="fw-bold mb-4">¿Por qué elegir Reciclabyte?</h2>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded shadow-sm">
+                <h4 class="text-success fw-bold">♻️ Sustentabilidad</h4>
+                <p>Ayudas a reducir desechos electrónicos y a proteger el medio ambiente.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded shadow-sm">
+                <h4 class="text-success fw-bold">💰 Precios Justos</h4>
+                <p>Productos funcionales a un costo accesible para todos.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="p-4 bg-white rounded shadow-sm">
+                <h4 class="text-success fw-bold">🔧 Calidad Verificada</h4>
+                <p>Cada artículo es revisado, evaluado y probado antes de publicarse.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock content %}
